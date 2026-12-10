@@ -1,0 +1,5 @@
+# Настройки Codex для этого проекта. Сеть нужна для git push, шрифтов при сборке и проверки ссылок.
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = true

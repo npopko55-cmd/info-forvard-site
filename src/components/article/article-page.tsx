@@ -1,6 +1,6 @@
 import { ArrowLeft, Clock, CalendarDays, Phone } from "lucide-react";
 import { ArticleNavbar } from "@/components/article/article-navbar";
-import { ArticleBody } from "@/components/article/article-body";
+import { ArticleBody, withLinks } from "@/components/article/article-body";
 import { Footer } from "@/components/footer";
 import { Img } from "@/components/img";
 import { withBase } from "@/lib/prefix";
@@ -47,7 +47,7 @@ export function ArticlePage({ article }: { article: Article }) {
           )}
 
           <p className="text-lg leading-[1.7] text-foreground mb-8 pl-5 border-l-2 border-primary">
-            {article.lead}
+            {withLinks(article.lead)}
           </p>
 
           <ArticleBody blocks={article.blocks} />

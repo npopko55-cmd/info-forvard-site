@@ -1,0 +1,12 @@
+# Что Codex может запускать вне песочницы в этом проекте.
+# Песочница закрывает .git и папку Загрузки и ломает Chrome. Полный доступ к компьютеру не нужен.
+prefix_rule(pattern = ["git", "add"], decision = "allow")
+prefix_rule(pattern = ["git", "commit"], decision = "allow")
+prefix_rule(pattern = ["git", "pull", "--ff-only", "origin", "main"], decision = "allow")
+prefix_rule(pattern = ["git", "push", "origin", "main"], decision = "allow")
+prefix_rule(pattern = ["bash", "tools/make_regru_zip.sh"], decision = "allow")
+prefix_rule(pattern = ["bash", "tools/screenshot.sh"], decision = "allow")
+prefix_rule(pattern = ["bash", "tools/wait_preview.sh"], decision = "allow")
+
+# Перезапись истории запрещена в любом виде.
+prefix_rule(pattern = ["git", "push", "origin", "main", ["--force", "-f", "--force-with-lease"]], decision = "forbidden")

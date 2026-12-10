@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import type { ArticleBlock } from "@/lib/articles";
 
 /** Превращает разметку [текст](адрес) в ссылки, а **текст** — в жирный. */
-function withLinks(text: string): ReactNode[] {
+export function withLinks(text: string): ReactNode[] {
   const parts: ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;
