@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
+import { Img } from "@/components/img";
 import type { ArticleBlock } from "@/lib/articles";
 
 /** Превращает разметку [текст](адрес) в ссылки, а **текст** — в жирный. */
@@ -109,6 +110,20 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 </p>
               ))}
             </blockquote>
+          );
+        }
+
+        if (b.type === "image") {
+          return (
+            <Img
+              key={i}
+              src={b.src}
+              alt={b.alt}
+              width={b.width}
+              height={b.height}
+              loading="lazy"
+              className="my-2 w-full h-auto rounded-2xl border border-gray-200"
+            />
           );
         }
 
